@@ -1,0 +1,21 @@
+services:
+  faculty-nginx:
+    image: nginx:alpine
+    container_name: grad-nginx
+
+    volumes:
+      - ./nginx.conf:/etc/nginx/nginx.conf:ro
+      - ../landing-page:/landing:ro
+      - ../admin-dashboard:/admin:ro
+
+    ports:
+      - "8080:80"
+      - "8443:443"
+
+    networks:
+      - project
+
+networks:
+  project:
+    external: true
+    name: grad-project
